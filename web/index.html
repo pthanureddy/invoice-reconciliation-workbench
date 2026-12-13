@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice reconciliation</title><link rel="stylesheet" href="/style.css">
+<main>
+<strong>FINANCE / LOCAL WORKSPACE</strong>
+<h1>Invoice reconciliation</h1>
+<p>Fictional buyer rules &middot; EUR cents &middot; Rates in basis points</p>
+<section><h2>Market totals</h2><div id="totals"></div></section>
+<section><h2>Import invoices</h2>
+<label for="batch">JSON batch &mdash; FR requires PO-12345 format, DE requires CC-BER format.</label>
+<textarea id="batch" spellcheck="false" rows="10">[
+  {"market":"FR","supplier":"A","number":"101","reference":"PO-12345",
+   "lines":[{"net":1000,"rate":2000}],"total":1200},
+  {"market":"DE","supplier":"B","number":"102","reference":"CC-BER",
+   "lines":[{"net":2000,"rate":500}],"total":2105}
+]</textarea>
+<button>Reconcile and save</button><p role="status"></p><div id="results"></div></section>
+</main><script src="/app.js"></script></html>
